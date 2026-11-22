@@ -307,6 +307,8 @@ h1,.name,.note h2,.f-head b,.gal-head h2,.stat b{font-stretch:100%!important}
 .toplist .ts{color:var(--muted);font-variant-numeric:tabular-nums}
 .toplist .miss{grid-column:1/-1;font-size:11.5px;color:var(--muted);margin-top:-2px}
 .toplist .miss.plus{color:var(--accent)}
+.topmore{margin-top:10px;background:none;border:1px solid rgba(106,72,245,.25);color:var(--accent);border-radius:99px;padding:5px 12px;font:inherit;font-size:12.5px;cursor:pointer}
+.topmore:hover{background:rgba(106,72,245,.08)}
 .bar{background:transparent}
 tbody td{background:rgba(255,255,255,.5)}
 tbody tr:nth-child(even) td{background:rgba(255,255,255,.32)}
@@ -390,6 +392,7 @@ dialog{background:var(--solid)}
       <p class="mhalf">Zählt, wie viele Kriterien erfüllt sind (Serie oder Option). Bei Gleichstand entscheidet die Qualität, zum Beispiel das grösste Glasdach oder die beste Massage (★), danach der Preis.</p>
       <div class="gauge" id="gauge"></div>
       <ol class="toplist" id="toplist"></ol>
+      <button type="button" class="topmore" id="topmore" hidden></button>
     </div>
   </section>
 
@@ -1150,7 +1153,7 @@ function initChart(){
 // Muss-Kriterien: frei wählbar, Rangliste rechnet sich neu
 const MUST_ALL = [["hud","Head-up"],["massage","Massagesitze"],["cam360","360°-Kamera"],["flat","Rücksitze flach"],["roof","Panoramadach"],["carplay","CarPlay"],["awd","Allrad"],["v800","800 Volt"],["eseat","El. Sitze"],["adapt","Adaptives Fahrwerk"],["air","Luftfederung"],["glass","Akustikglas"],["tail","El. Heckklappe"],["app","App"],["service","Werkstatt"],["lease2","Leasing bis 2 %"],["isofix","Isofix vorne"],["heat","Wärmepumpe"]];
 const MUST_DEFAULT = ["hud","cam360","flat","roof","carplay","awd","v800","eseat","adapt","app","service","tail"];
-const mState = {on:new Set(MUST_DEFAULT)};
+const mState = {on:new Set(MUST_DEFAULT), all:false};
 // Qualität je Kriterium: 3 = besonders gut, 2 = vorhanden (Standard), 1 = einfache Ausführung. Gilt für Serie und Option.
 const QUALITY = {
   roof:{polestar:[3,"grösstes Glasdach, reicht bis über die Rücksitze"], tesla:[2.5,"durchgehendes Glasdach"], volvo:[2.5,"elektrochrom (Ultra)"], enyaq:[2.5,"zum Öffnen"]},
@@ -1169,7 +1172,8 @@ function mustPts(c, k){
 function renderGauge(list){
   const keys = MUST_ALL.filter(([k]) => mState.on.has(k)), N = keys.length;
   document.getElementById("mustSub").textContent = N ? `${N} ${N === 1 ? "Kriterium" : "Kriterien"} gewählt, Optionen zählen voll` : "Tippe an, was dir wichtig ist";
-  if (!N) { document.getElementById("gauge").innerHTML = ""; document.getElementById("toplist").innerHTML = ""; return; }
+  const tm = document.getElementById("topmore");
+  if (!N) { document.getElementById("gauge").innerHTML = ""; document.getElementById("toplist").innerHTML = ""; tm.hidden = true; return; }
   const L = (list.length ? list : CARS).map(c => { let n = 0, q = 0; const miss = [], plus = []; keys.forEach(([k,l]) => { const p = mustPts(c,k); q += p; if (p === 0) miss.push(l); else { n++; if (p >= 2.5 && QUALITY[k] && QUALITY[k][c.id]) plus.push(l + ": " + QUALITY[k][c.id][1]); } }); return {c, n, q, miss, plus}; })
     .sort((a,b) => b.n - a.n || b.q - a.q || a.c.priceFrom - b.c.priceFrom);
   const best = L[0], pct = Math.round(best.n / N * 100), ticks = 28, on = Math.round(ticks * best.n / N);
@@ -1177,7 +1181,9 @@ function renderGauge(list){
   for (let i = 0; i < ticks; i++) { const a = Math.PI*(1-i/(ticks-1)), cx=120, cy=128;
     svg += `<line x1="${(cx+92*Math.cos(a)).toFixed(1)}" y1="${(cy-92*Math.sin(a)).toFixed(1)}" x2="${(cx+112*Math.cos(a)).toFixed(1)}" y2="${(cy-112*Math.sin(a)).toFixed(1)}" stroke-width="7" stroke-linecap="round" stroke="${i < on ? "var(--accent)" : "rgba(106,72,245,.14)"}"/>`; }
   document.getElementById("gauge").innerHTML = svg + `</svg><div class="gv"><b>${pct}%</b><span>${best.c.name}</span></div>`;
-  document.getElementById("toplist").innerHTML = L.slice(0, 5).map((x, i) => {
+  tm.hidden = L.length <= 5; tm.textContent = mState.all ? "Nur Top 5" : `Alle ${L.length} anzeigen`;
+  tm.onclick = () => { mState.all = !mState.all; renderGauge(list); };
+  document.getElementById("toplist").innerHTML = (mState.all ? L : L.slice(0, 5)).map((x, i) => {
     const p = Math.round(x.n / N * 100);
     const extra = x.plus.length ? `<span class="miss plus">★ ${x.plus.slice(0,2).join(", ")}</span>` : "";
     const miss = x.miss.length ? `<span class="miss">fehlt: ${x.miss.slice(0,3).join(", ")}${x.miss.length>3?" …":""}</span>` : "";
