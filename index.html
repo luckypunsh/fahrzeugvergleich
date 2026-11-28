@@ -236,7 +236,7 @@ h1,.name,.note h2,.f-head b,.gal-head h2,.stat b{font-stretch:100%!important}
 .brandmark{display:flex;align-items:center;gap:10px;color:var(--accent);text-decoration:none;font-weight:800;font-size:16px}
 .brandmark span{color:var(--fg)}
 .navpills{display:flex;gap:4px;margin:0 auto;background:rgba(255,255,255,.35);padding:4px;border-radius:999px;border:1px solid var(--glass-b)}
-.navpills a{padding:8px 16px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:14px;font-weight:500}
+.navpills a{padding:8px 13px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:14px;font-weight:500}
 .navpills a[aria-current="true"]{background:var(--solid);color:var(--fg);box-shadow:0 2px 10px rgba(60,40,120,.08)}
 .navdate{font-size:12.5px;color:var(--muted);padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.4);border:1px solid var(--glass-b);white-space:nowrap}
 .hello h1{font-family:var(--f-display);font-weight:800;font-size:clamp(26px,3.4vw,34px);letter-spacing:-.02em;margin:6px 0 6px}
@@ -363,13 +363,89 @@ dialog{background:var(--solid)}
 .mhalf{font-size:12px;color:var(--muted);margin:4px 0 0;line-height:1.4}
 .mhalf input{accent-color:var(--accent)}
 @media (max-width:760px){.brow,.bhead{grid-template-columns:92px minmax(0,1fr) 112px}.bars.v-size,.bars.v-turn{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* ===== Duell und Aktionen ===== */
+.duel,.promo{padding:20px 22px;margin:18px 0}
+.d-pick{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 16px}
+.d-slot{display:flex;align-items:center;gap:8px;padding:5px 6px 5px 12px;border-radius:999px;background:rgba(255,255,255,.62);border:1px solid var(--glass-b);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 40%,transparent);min-height:34px}
+.d-slot i{width:11px;height:11px;border-radius:50%;background:var(--c);flex:none}
+.d-slot select{appearance:none;-webkit-appearance:none;border:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236e6a82' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 6px center;font:600 14px/1.2 var(--f-body);color:var(--fg);padding:6px 24px 6px 0;cursor:pointer;max-width:210px;text-overflow:ellipsis}
+.d-slot select:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.d-slot.empty{box-shadow:none;opacity:.75}.d-slot.empty i{background:transparent;border:1.5px dashed var(--line-strong)}
+.d-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start}
+.d-radar{position:relative;min-height:300px}
+.d-radar svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.d-radar .ax{cursor:default}
+.d-tip{position:absolute;z-index:5;pointer-events:none;background:var(--solid);border:1px solid var(--glass-b);box-shadow:var(--shadow);border-radius:12px;padding:9px 11px;font-size:12.5px;min-width:170px;max-width:240px}
+.d-tip b{display:block;font-size:13px;margin-bottom:4px}
+.d-tip div{display:flex;gap:6px;align-items:baseline;line-height:1.45}
+.d-tip i{width:8px;height:8px;border-radius:50%;flex:none;transform:translateY(-1px)}
+.d-tip span{color:var(--muted)}
+.d-hint{font-size:12px;color:var(--muted);margin:8px 0 0;display:flex;flex-wrap:wrap;gap:4px 14px}
+.d-hint em{font-style:normal;display:inline-flex;align-items:center;gap:5px}
+.d-hint em::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--muted)}
+.d-hint em.o::before{background:transparent;border:2px solid var(--muted);width:6px;height:6px}
+.d-met{display:flex;flex-direction:column;gap:14px}
+.d-mh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;font-weight:600;margin-bottom:5px}
+.d-mh small{font-weight:400;font-size:11.5px;color:var(--muted)}
+.d-row{display:grid;grid-template-columns:minmax(0,1fr) 112px;align-items:center;gap:10px;margin-top:4px}
+.d-track{height:10px;border-radius:999px;background:rgba(120,110,160,.10);overflow:hidden}
+.d-track i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--c);min-width:4px;transition:width .35s ease}
+.d-val{font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.d-val.best{font-weight:700}
+.d-val.best::after{content:" ★";color:var(--accent)}
+.d-val small{display:block;font-size:10.5px;color:var(--muted);white-space:normal;line-height:1.2}
+.d-sum{margin:18px 0 0;padding:12px 14px;border-radius:14px;background:var(--accent-soft);font-size:13.5px;line-height:1.5}
+.d-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.d-card{background:rgba(255,255,255,.55);border:1px solid var(--glass-b);border-top:3px solid var(--c);border-radius:16px;padding:12px 14px;min-width:0}
+.d-card header{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.d-card header b{font-size:15px}
+.d-card header span{font-size:12px;color:var(--muted);white-space:nowrap}
+.d-meter{height:6px;border-radius:999px;background:rgba(120,110,160,.12);margin:8px 0 10px;overflow:hidden}
+.d-meter i{display:block;height:100%;background:var(--c);border-radius:999px}
+.d-card p{margin:0 0 6px;font-size:12.5px;line-height:1.45;color:var(--muted)}
+.d-card p strong{color:var(--fg);font-weight:600}
+.d-card .plus strong{color:var(--yes-fg)}.d-card .minus strong{color:var(--no-fg)}
+@media (max-width:860px){.d-grid{grid-template-columns:1fr}}
+@media (max-width:640px){.duel,.promo{padding:14px}.d-slot select{max-width:150px;font-size:13.5px}.d-row{grid-template-columns:minmax(0,1fr) 96px}}
+
+.p-track{position:relative;height:84px;margin:6px 6px 14px}
+.p-line{position:absolute;left:0;right:0;top:32px;height:4px;border-radius:999px;background:linear-gradient(90deg,var(--accent) 0,rgba(106,72,245,.18) 100%)}
+.p-today{position:absolute;left:0;top:20px;width:3px;height:28px;border-radius:2px;background:var(--fg)}
+.p-today span{position:absolute;top:-18px;left:0;font-size:11.5px;font-weight:600;white-space:nowrap}
+.p-mark{position:absolute;top:20px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;padding:0;cursor:pointer;font:inherit;color:inherit}
+.p-mark b{display:grid;place-items:center;min-width:28px;height:28px;padding:0 6px;border-radius:999px;background:var(--u-bg);color:var(--u-fg);font-size:12.5px;box-shadow:0 0 0 3px var(--solid)}
+.p-mark span{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.p-tick{position:absolute;top:40px;width:1px;height:6px;background:var(--line-strong)}
+.u-hot{--u-bg:#fde7e7;--u-fg:#b3261e}.u-warm{--u-bg:#fdf1dc;--u-fg:#9a5b00}.u-calm{--u-bg:var(--accent-soft);--u-fg:var(--accent)}.u-old{--u-bg:rgba(120,110,140,.12);--u-fg:#6e6a82}
+.p-grp{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.p-when{border-radius:16px;padding:10px 12px;background:var(--u-bg);color:var(--u-fg);align-self:start;text-align:center}
+.p-when b{display:block;font-size:30px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+.p-when span{display:block;font-size:12px;font-weight:600;margin-top:2px}
+.p-when small{display:block;font-size:11px;opacity:.85;margin-top:4px}
+.p-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.p-item{background:rgba(255,255,255,.55);border:1px solid var(--glass-b);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.p-item header{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.p-item header b{font-size:14px}
+.p-tag{font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(120,110,160,.10);color:var(--muted);white-space:nowrap}
+.p-tag.tip{background:var(--yes-bg);color:var(--yes-fg)}
+.p-what{font-size:13.5px;font-weight:600;color:var(--accent)}
+.p-cond{font-size:12.5px;color:var(--muted);line-height:1.4;margin:0}
+.p-go{all:unset;cursor:pointer;align-self:flex-start;margin-top:4px;font-size:12px;color:var(--accent);border-bottom:1px solid currentColor}
+.p-go:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.p-old{border-top:1px solid var(--line);padding-top:10px}
+.p-old summary{cursor:pointer;font-size:13px;color:var(--muted)}
+.p-old .p-item{opacity:.6;margin-top:8px}
+.p-old .p-what{color:var(--muted);text-decoration:line-through}
+@media (max-width:640px){.p-grp{grid-template-columns:1fr}.p-when{display:flex;align-items:baseline;gap:8px;text-align:left}.p-when b{font-size:24px}.p-when small{margin:0 0 0 auto}.p-mark span{display:none}}
+@media (prefers-reduced-motion: reduce){.d-track i{transition:none}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style></head><body>
 
 <div class="wrap">
   <nav class="topnav glass" aria-label="Seitennavigation">
     <a class="brandmark" href="#top" aria-label="Nach oben"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="16" cy="16" r="4" fill="currentColor"/></svg><span>E-SUV Shortlist</span></a>
-    <div class="navpills"><a href="#top" aria-current="true">Übersicht</a><a href="#filter">Filter</a><a href="#vergleich">Vergleich</a><a href="#updates">Updates</a><a href="#hinweise">Hinweise</a></div>
-    <span class="navdate">Stand 13.11.2026</span>
+    <div class="navpills"><a href="#top" aria-current="true">Übersicht</a><a href="#filter">Filter</a><a href="#vergleich">Vergleich</a><a href="#duell">Duell</a><a href="#aktionen">Aktionen</a><a href="#updates">Updates</a><a href="#hinweise">Hinweise</a></div>
+    <span class="navdate">Stand 28.11.2026</span>
   </nav>
 
   <header class="hello" id="top">
@@ -431,6 +507,26 @@ dialog{background:var(--solid)}
 
   <div class="cards" id="cards"></div>
   <p class="f-empty" id="fEmpty" hidden>Kein Auto erfüllt alle gewählten Filter. Entferne einen Filter oder tippe auf «Alle anzeigen».</p>
+
+  <section class="duel glass" id="duell" aria-label="Duell">
+    <div class="cc-head"><div><h2>Duell</h2><p id="dSub">Wähle bis zu drei Autos und vergleiche sie direkt.</p></div></div>
+    <div class="d-pick" id="dPick"></div>
+    <div class="d-grid">
+      <div>
+        <div class="d-radar" id="dRadar"><div class="d-tip" id="dTip" hidden></div></div>
+        <p class="d-hint"><em>Serie</em><em class="o">Option</em><span>Fett = hier unterscheiden sie sich. Achse antippen für Details.</span></p>
+      </div>
+      <div class="d-met" id="dMet"></div>
+    </div>
+    <p class="d-sum" id="dSum"></p>
+    <div class="d-cards" id="dCards"></div>
+  </section>
+
+  <section class="promo glass" id="aktionen" aria-label="Aktionen und Fristen">
+    <div class="cc-head"><div><h2>Aktionen und Fristen</h2><p id="pSub">Laufende Leasing- und Preisaktionen, nach Frist sortiert.</p></div></div>
+    <div class="p-track" id="pTrack" aria-hidden="true"></div>
+    <div id="pList"></div>
+  </section>
 
   <section class="otasec glass" id="updates" aria-label="Software-Updates 2026">
     <div class="cc-head"><div><h2>Software-Updates 2026</h2><p>Was die Hersteller 2026 per Funk verbessert haben, neuestes zuerst. Zeigt die Autos aus deiner aktuellen Filterauswahl.</p></div>
@@ -1373,5 +1469,203 @@ function setSort(key, fromHeader){
   renderHead(); renderBody(); syncControls();
   window.addEventListener("resize", () => { const g = document.querySelector("tr.grp"); if (g) document.getElementById("tbl").style.setProperty("--grp-h", Math.round(g.getBoundingClientRect().height) + "px"); });
 })();
+
+// ===== Duell =====
+const DCOL = ["#6a48f5", "#0f8f7e", "#c95f12"];
+const DSHORT = {"Head-up":"Head-up","Massagesitze":"Massage","360°-Kamera":"360°","Rücksitze flach":"Sitze flach","Panoramadach":"Glasdach","CarPlay":"CarPlay","Allrad":"Allrad","800 Volt":"800 V","El. Sitze":"El. Sitze","Adaptives Fahrwerk":"Fahrwerk","Luftfederung":"Luftfeder.","Akustikglas":"Akustikglas","El. Heckklappe":"Heckklappe","App":"App","Werkstatt":"Werkstatt","Leasing bis 2 %":"Leasing","Isofix vorne":"Isofix v.","Wärmepumpe":"Wärmep."};
+const dState = {ids:["glc","polestar","zeekr"]};
+try { const s = JSON.parse(localStorage.getItem("esuv-duel-v1") || "null"); if (Array.isArray(s) && s.length) dState.ids = s.slice(0,3).map(x => CARS.some(c => c.id === x) ? x : "").concat(["","",""]).slice(0,3); } catch(e) {}
+const carById = id => CARS.find(c => c.id === id);
+const duelCars = () => dState.ids.map((id, i) => ({c:carById(id), col:DCOL[i], i})).filter(x => x.c);
+function duelKeys(){
+  const on = MUST_ALL.filter(([k]) => mState.on.has(k));
+  return on.length >= 3 ? on : MUST_ALL.filter(([k]) => MUST_DEFAULT.includes(k));
+}
+function dStatus(c, k){
+  if (k === "v800") return c.volt ? c.volt + " V" : "Offen";
+  if (k === "lease2") return c.leaseLabel || "Offen";
+  const s = {yes:"Serie", opt:"Option", no:"Fehlt", open:"Nicht bestätigt"}[c[k]] || "Offen";
+  const q = QUALITY[k] && QUALITY[k][c.id];
+  return q && (c[k] === "yes" || c[k] === "opt") ? s + ", " + q[1] : s;
+}
+const dHas = (c, k) => mustPts(c, k) > 0;
+function saveDuel(){ try { localStorage.setItem("esuv-duel-v1", JSON.stringify(dState.ids)); } catch(e) {} }
+
+function renderPick(){
+  const opts = sel => `<option value="">${sel ? "" : "Kein drittes Auto"}</option>` + [...CARS].sort((a,b) => a.name.localeCompare(b.name, "de")).map(c => `<option value="${c.id}">${c.name}</option>`).join("");
+  document.getElementById("dPick").innerHTML = dState.ids.map((id, i) =>
+    `<label class="d-slot${id ? "" : " empty"}" style="--c:${DCOL[i]}"><i></i><span class="vh">Auto ${i+1}</span><select data-i="${i}">${opts(i < 2)}</select></label>`).join("");
+  document.querySelectorAll("#dPick select").forEach(s => {
+    s.value = dState.ids[+s.dataset.i];
+    s.addEventListener("change", () => { dState.ids[+s.dataset.i] = s.value; saveDuel(); renderDuel(); });
+  });
+}
+
+function drawRadar(){
+  const box = document.getElementById("dRadar"), W = box.clientWidth;
+  if (!W) return;
+  const narrow = W < 470, R = Math.max(70, Math.min(W / 2 - (narrow ? 62 : 96), 190)), H = Math.round(2 * R + (narrow ? 64 : 84));
+  box.style.height = H + "px";
+  const keys = duelKeys(), N = keys.length, cars = duelCars();
+  const cx = W / 2, cy = H / 2;
+  const ang = i => -Math.PI / 2 + i * 2 * Math.PI / N;
+  const pt = (i, r) => [cx + r * Math.cos(ang(i)), cy + r * Math.sin(ang(i))];
+  const poly = r => keys.map((_, i) => pt(i, r).map(v => v.toFixed(1)).join(",")).join(" ");
+  let s = `<svg aria-label="Netzdiagramm der Muss-Kriterien" role="img">`;
+  [1/3, 2/3, 1].forEach((t, j) => s += `<polygon points="${poly(R*t)}" fill="${j === 2 ? "rgba(255,255,255,.35)" : "none"}" stroke="rgba(120,110,160,${j === 2 ? .32 : .18})" stroke-width="1" ${j < 2 ? 'stroke-dasharray="3 4"' : ""}/>`);
+  keys.forEach((_, i) => { const [x, y] = pt(i, R); s += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="rgba(120,110,160,.16)"/>`; });
+  [...cars].reverse().forEach(({c, col}) => {
+    const p = keys.map(([k], i) => pt(i, R * mustPts(c, k) / 3).map(v => v.toFixed(1)).join(",")).join(" ");
+    s += `<polygon points="${p}" fill="${col}" fill-opacity=".10" stroke="${col}" stroke-width="2" stroke-linejoin="round"/>`;
+  });
+  [...cars].reverse().forEach(({c, col}) => keys.forEach(([k], i) => {
+    const v = mustPts(c, k); if (!v) return;
+    const [x, y] = pt(i, R * v / 3), opt = c[k] === "opt";
+    s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${opt ? 4 : 4.5}" fill="${opt ? "#fff" : col}" stroke="${opt ? col : "#fff"}" stroke-width="2"/>`;
+  }));
+  keys.forEach(([k, l], i) => {
+    const [x, y] = pt(i, R + (narrow ? 12 : 16)), co = Math.cos(ang(i)), si = Math.sin(ang(i));
+    const anchor = co > .3 ? "start" : co < -.3 ? "end" : "middle", dy = si > .5 ? 12 : si < -.5 ? -4 : 4;
+    const diff = cars.length > 1 && new Set(cars.map(({c}) => dHas(c, k))).size > 1;
+    const txt = narrow || W < 560 ? (DSHORT[l] || l) : l;
+    s += `<g class="ax" data-i="${i}" tabindex="0" role="button" aria-label="${l}"><circle cx="${x.toFixed(1)}" cy="${(y + dy - 4).toFixed(1)}" r="22" fill="transparent"/>
+      <text x="${x.toFixed(1)}" y="${(y + dy).toFixed(1)}" text-anchor="${anchor}" font-size="${narrow ? 11 : 12.5}" font-weight="${diff ? 700 : 400}" fill="${diff ? "var(--fg)" : "var(--muted)"}" font-family="inherit">${txt}</text></g>`;
+  });
+  box.querySelector("svg") && box.querySelector("svg").remove();
+  box.insertAdjacentHTML("afterbegin", s + "</svg>");
+  const tip = document.getElementById("dTip");
+  const show = g => {
+    const i = +g.dataset.i, [k, l] = keys[i], [x, y] = pt(i, R + 16);
+    tip.innerHTML = `<b>${l}</b>` + cars.map(({c, col}) => `<div><i style="background:${col}"></i>${c.name}: <span>${dStatus(c, k)}</span></div>`).join("");
+    tip.hidden = false;
+    const tw = tip.offsetWidth, th = tip.offsetHeight;
+    tip.style.left = Math.max(0, Math.min(W - tw, x - tw / 2)) + "px";
+    tip.style.top = Math.max(0, Math.min(H - th, y < cy ? y + 18 : y - th - 14)) + "px";
+  };
+  box.querySelectorAll(".ax").forEach(g => {
+    g.addEventListener("pointerenter", () => show(g)); g.addEventListener("focus", () => show(g));
+    g.addEventListener("click", () => show(g));
+    g.addEventListener("pointerleave", () => tip.hidden = true); g.addEventListener("blur", () => tip.hidden = true);
+  });
+}
+
+const DMET = [
+  {l:"Preis mit Wunschausstattung", hint:"tiefer ist besser", low:true, v:c => c.priceFull ?? c.priceFrom, f:v => "CHF " + chf(v), sub:c => c.priceFullMiss ? "ohne " + c.priceFullMiss.replace(/ \(.*\)/, "") : (c.priceFull == null ? "Grundpreis" : "")},
+  {l:"Reichweite real", hint:"Tests, sonst geschätzt", v:c => c.real, f:v => v + " km", sub:c => c.realEst ? "geschätzt" : ""},
+  {l:"Wintertest", hint:"bei Kälte", v:c => c.wint, f:v => v + " km", sub:() => ""},
+  {l:"Laden DC", hint:"Spitzenleistung", v:c => c.dc, f:v => v + " kW", sub:() => ""},
+  {l:"Kofferraum", hint:"normal", v:c => c.boot, f:v => v + " l", sub:() => ""},
+  {l:"Leasingzins", hint:"tiefer ist besser", low:true, v:c => c.lease, f:v => String(v).replace(".", ",") + " %", sub:c => c.lease == null ? c.leaseLabel || "Offen" : ""},
+];
+function renderMet(cars){
+  document.getElementById("dMet").innerHTML = DMET.map(m => {
+    const all = CARS.map(m.v).filter(v => typeof v === "number"), max = Math.max(...all);
+    const vals = cars.map(({c}) => m.v(c)).filter(v => typeof v === "number");
+    if (!vals.length) return "";
+    const best = m.low ? Math.min(...vals) : Math.max(...vals);
+    return `<div><div class="d-mh">${m.l}<small>${m.hint}</small></div>` + cars.map(({c, col}) => {
+      const v = m.v(c), ok = typeof v === "number", w = ok ? Math.max(3, v / max * 100) : 0, s = m.sub(c);
+      const isBest = ok && cars.length > 1 && v === best && vals.filter(x => x === best).length < cars.length;
+      return `<div class="d-row" title="${c.name}"><div class="d-track">${ok ? `<i style="--c:${col};width:${w.toFixed(1)}%"></i>` : ""}</div><div class="d-val${isBest ? " best" : ""}">${ok ? m.f(v) : "–"}${s ? `<small>${s}</small>` : ""}</div></div>`;
+    }).join("") + `</div>`;
+  }).join("");
+}
+function renderVerdict(cars){
+  const keys = duelKeys(), N = keys.length;
+  const cards = cars.map(({c, col}) => {
+    const n = keys.filter(([k]) => dHas(c, k)).length;
+    const only = keys.filter(([k]) => dHas(c, k) && cars.some(o => o.c !== c && !dHas(o.c, k))).map(([, l]) => l);
+    const miss = keys.filter(([k]) => !dHas(c, k)).map(([, l]) => l);
+    return `<article class="d-card" style="--c:${col}"><header><b>${c.name}</b><span>${n} von ${N}</span></header>
+      <div class="d-meter"><i style="width:${(n / N * 100).toFixed(0)}%"></i></div>
+      ${cars.length > 1 ? `<p class="plus"><strong>Hat, was anderen fehlt:</strong> ${only.length ? only.join(", ") : "nichts Zusätzliches"}</p>` : ""}
+      <p class="minus"><strong>Fehlt:</strong> ${miss.length ? miss.join(", ") : "nichts, alle erfüllt"}</p></article>`;
+  });
+  document.getElementById("dCards").innerHTML = cards.join("");
+  const sum = document.getElementById("dSum");
+  if (cars.length < 2) { sum.textContent = "Wähle ein zweites Auto, um zu vergleichen."; return; }
+  const by = (f, low) => { const L = cars.filter(x => typeof f(x.c) === "number"); if (!L.length) return null; return L.reduce((a, b) => (low ? f(b.c) < f(a.c) : f(b.c) > f(a.c)) ? b : a); };
+  const score = x => keys.filter(([k]) => dHas(x, k)).length;
+  const bS = by(score), bP = by(c => c.priceFull ?? c.priceFrom, true), bR = by(c => c.real);
+  const parts = [];
+  const tie = bS && cars.filter(x => score(x.c) === score(bS.c)).length > 1;
+  const o = bP ? cars.filter(x => x !== bP).map(x => (x.c.priceFull ?? x.c.priceFrom) - (bP.c.priceFull ?? bP.c.priceFrom)) : [];
+  const gap = o.length && Math.min(...o) > 0 ? ` (mindestens CHF ${chf(Math.min(...o))} günstiger)` : "";
+  if (bS && !tie && bP === bS) parts.push(`Der <b>${bS.c.name}</b> erfüllt am meisten Muss-Kriterien (${score(bS.c)} von ${N}) und ist zugleich am günstigsten${gap}`);
+  else {
+    if (bS) parts.push(tie ? `Bei den Muss-Kriterien gibt es keinen klaren Sieger` : `Am meisten Muss-Kriterien erfüllt der <b>${bS.c.name}</b> (${score(bS.c)} von ${N})`);
+    if (bP) parts.push(`am günstigsten ist der <b>${bP.c.name}</b>${gap}`);
+  }
+  if (bR) parts.push(`am weitesten kommt der <b>${bR.c.name}</b> mit ${bR.c.real} km`);
+  sum.innerHTML = "Unterm Strich: " + parts.join(", ") + ".";
+}
+function renderDuel(){
+  if (!document.getElementById("dPick")) return;
+  const cars = duelCars(), keys = duelKeys();
+  document.getElementById("dSub").textContent = `Bis zu drei Autos direkt nebeneinander. Das Netz zeigt deine ${keys.length} Muss-Kriterien${mState.on.size < 3 ? " (Standardauswahl)" : ""}, aussen ist am besten.`;
+  document.querySelectorAll("#dPick .d-slot").forEach((el, i) => el.classList.toggle("empty", !dState.ids[i]));
+  drawRadar(); renderMet(cars); renderVerdict(cars);
+}
+function addToDuel(id){
+  if (!dState.ids.includes(id)) { const free = dState.ids.indexOf(""); dState.ids[free >= 0 ? free : 2] = id; }
+  saveDuel(); renderPick(); renderDuel();
+  document.getElementById("duell").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+}
+
+// ===== Aktionen und Fristen =====
+const PROMOS = [
+  {ids:["glc","glb","gla"], who:"Mercedes GLC, GLB, GLA", what:"0 % Leasing", cond:"Nur mit Mercedes-Versicherungspaket (Zurich, Vollkasko), sonst 0,5 %.", end:"2026-11-30", type:"Aktion bis"},
+  {ids:["polestar"], who:"Polestar 4 SUV", what:"0,04 % Leasing ohne Anzahlung", cond:"Gilt für den Heckantrieb (Launch Edition Prime, CHF 549/Mt). Dual Motor laut deiner Offerte ca. CHF 866/Mt.", end:"2026-12-31", type:"Bestellung bis"},
+  {ids:["tesla"], who:"Tesla Model Y", what:"3 Jahre gratis Supercharging, 0 % Finanzierung", cond:"Nur Premium Maximale Reichweite AWD. Das Auto muss bis 31.12. übergeben sein, sonst entfällt die Aktion.", end:"2026-12-31", type:"Übergabe bis"},
+  {ids:["leapmotor"], who:"Leapmotor C10", what:"0 % Leasing, auch 4x4", cond:"Nur mit Leapmotor Protect-Versicherung. Anzahlung freiwillig.", end:"2026-12-31", type:"Aktion bis"},
+  {ids:["zeekr001","zeekrx"], who:"Zeekr 001 und Zeekr X", what:"1,49 % Leasing", cond:"Über multilease, 20 % Anzahlung.", end:"2026-12-31", type:"Immatrikulation bis"},
+  {ids:["enyaq","elroq"], who:"Škoda Enyaq und Elroq", what:"0 % Leasing", cond:"Nur Enyaq 85 Heckantrieb und Elroq 60, also nicht für 4x4. Mit LeasingPLUS-Versicherung. Für 4x4 gelten 1,99 %.", end:"2026-12-31", type:"Aktion bis"},
+  {ids:["idtiguan","idcross"], who:"VW ID. Tiguan und ID. Cross", what:"1,9 % Leasing", cond:"Der ID. Tiguan 4Motion wird erst ab Anfang 2027 geliefert.", end:"2026-12-31", type:"Vertrag bis"},
+  {ids:[], tip:true, who:"Genesis Electrified GV70", what:"0 % Leasing, CHF 27'000 Rabatt", cond:"Tageszulassung Modelljahr 2024, 489 PS, solange Vorrat. Nicht in deiner Liste.", end:"2026-12-31", type:"Aktion bis"},
+  {ids:["xpengg9"], who:"XPeng G9", what:"Offerte Hedin mit 0,9 %", cond:"Deine Offerte vom 14.11.2026.", end:"2026-11-19", type:"Offerte gültig bis"},
+];
+function dayDiff(end){
+  const t = new Date(); t.setHours(0,0,0,0);
+  const [y, m, d] = end.split("-").map(Number);
+  return Math.round((new Date(y, m - 1, d) - t) / 864e5);
+}
+const urg = d => d < 0 ? "u-old" : d <= 7 ? "u-hot" : d <= 21 ? "u-warm" : "u-calm";
+const dLabel = d => d === 0 ? "heute" : d === 1 ? "morgen" : d + " Tage";
+const dDate = end => { const [y, m, d] = end.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString("de-CH", {weekday:"short", day:"numeric", month:"numeric"}); };
+function promoItem(p){
+  const inList = p.ids.filter(id => carById(id));
+  return `<article class="p-item"><header><b>${p.who}</b><span class="p-tag${p.tip ? " tip" : ""}">${p.tip ? "Tipp" : p.type}</span></header>
+    <span class="p-what">${p.what}</span><p class="p-cond">${p.cond}</p>
+    ${inList.length ? `<button type="button" class="p-go" data-id="${inList[0]}">Ins Duell nehmen</button>` : ""}</article>`;
+}
+function renderPromos(){
+  const live = PROMOS.map(p => ({...p, d:dayDiff(p.end)}));
+  const act = live.filter(p => p.d >= 0), old = live.filter(p => p.d < 0);
+  const ends = [...new Set(act.map(p => p.end))].sort();
+  const next = act.length ? Math.min(...act.map(p => p.d)) : null;
+  document.getElementById("pSub").textContent = act.length ? `${act.length} laufende Aktionen. Die nächste Frist endet ${next === 0 ? "heute" : next === 1 ? "morgen" : "in " + next + " Tagen"}.` : "Zurzeit keine laufenden Aktionen erfasst.";
+  const span = Math.max(30, ...act.map(p => p.d)) + 3;
+  let tr = `<div class="p-line"></div><div class="p-today"><span>Heute</span></div>`;
+  for (let w = 7; w < span; w += 7) tr += `<div class="p-tick" style="left:${(w / span * 100).toFixed(2)}%"></div>`;
+  ends.forEach(e => { const g = act.filter(p => p.end === e), d = g[0].d;
+    tr += `<button type="button" class="p-mark ${urg(d)}" data-end="${e}" style="left:${Math.max(4, d / span * 100).toFixed(2)}%" tabindex="-1"><b>${g.length}</b><span>${dDate(e)}</span></button>`; });
+  document.getElementById("pTrack").innerHTML = act.length ? tr : "";
+  let h = ends.map(e => { const g = act.filter(p => p.end === e), d = g[0].d;
+    return `<div class="p-grp" id="p-${e}"><div class="p-when ${urg(d)}"><b>${d === 0 ? "0" : d}</b><span>${d === 0 ? "letzter Tag" : d === 1 ? "Tag" : "Tage"}</span><small>bis ${dDate(e)}</small></div><div class="p-items">${g.map(promoItem).join("")}</div></div>`; }).join("");
+  if (old.length) h += `<details class="p-old"><summary>Abgelaufen (${old.length})</summary><div class="p-items">${old.map(p => promoItem({...p, ids:[], type:"abgelaufen " + dDate(p.end)})).join("")}</div></details>`;
+  document.getElementById("pList").innerHTML = h;
+  document.querySelectorAll("#pList .p-go").forEach(b => b.addEventListener("click", () => addToDuel(b.dataset.id)));
+  document.querySelectorAll("#pTrack .p-mark").forEach(b => b.addEventListener("click", () => document.getElementById("p-" + b.dataset.end).scrollIntoView({behavior:"smooth", block:"center"})));
+}
+
+(function initDuel(){
+  if (!document.getElementById("dPick")) return;
+  renderPick();
+  const rg = renderGauge;
+  renderGauge = function(l){ rg(l); renderDuel(); };
+  renderDuel(); renderPromos();
+  const ro = new ResizeObserver(() => drawRadar()); ro.observe(document.getElementById("dRadar"));
+})();
+
 </script>
 </body></html>
